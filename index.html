@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>夜明けの入江</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="opening">
+  <canvas width="1280" height="720" aria-label="灯台を目指す一人乗りヨット"></canvas>
+  <section id="title">
+    <div class="cover">
+      <svg class="crest" viewBox="0 0 300 72" aria-hidden="true">
+        <path d="M0 51h300M98 58h104m-87 6h70m-47 6h24M126 51a24 24 0 0 1 48 0M117 51a33 33 0 0 1 66 0M150 0v14m-18-5 4 8m-21 0 10 10m-18 6 9 4m52-28-4 8m21 0-10 10m18 6-9 4"/>
+        <path fill="currentColor" stroke="none" d="m70 41 2 8 8 2-8 2-2 8-2-8-8-2 8-2zm160 0 2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/>
+      </svg>
+      <h1>夜明け<small>の</small>入江</h1>
+      <div class="english">DAWN COVE</div>
+      <p>三つの嵐を越えて、灯台のともる島へ。</p>
+      <button class="primary" id="start">出航する <kbd>Enter</kbd></button>
+      <button class="link" id="how">操船の手引き</button>
+    </div>
+    <div id="best" hidden></div>
+  </section>
+  <section id="play" hidden>
+    <div class="weather"><strong id="weather"></strong><time></time></div>
+    <div id="target"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/>
+      <path id="needle" d="M26 6 37 40 26 33 15 40Z"/></svg>
+      <div>灯台まで<b id="distance"></b></div>
+    </div>
+    <button id="pause" aria-label="一時停止と操作説明" title="一時停止（Esc）">Ⅱ</button>
+    <div id="wind">
+      <svg viewBox="-50 -50 100 100"><circle r="46"/><circle r="41" stroke-dasharray="1 6.16" stroke-width="4"/>
+        <path id="windArrow" d="M0 -33 12 -9 2 -15 2 26 7 32 0 29 -7 32 -2 26 -2 -15 -12 -9Z"/></svg>
+      見かけの風
+    </div>
+    <nav class="helm" aria-label="舵">
+      <header>船速 <b id="speed"></b></header>
+      <button id="ArrowLeft"><kbd>←</kbd>左舵</button>
+      <button id="ArrowRight"><kbd>→</kbd>右舵</button>
+    </nav>
+    <nav class="sail" aria-label="帆">
+      <header>帆の面積 <b id="area"></b></header>
+      <button id="KeyW"><kbd>W</kbd>広げる</button>
+      <button id="KeyS"><kbd>S</kbd>たたむ</button>
+    </nav>
+    <nav class="trim" aria-label="シート">
+      <header>シート上限 <b id="sheet"></b></header>
+      <button id="ArrowUp"><kbd>↑</kbd>引く</button>
+      <button id="ArrowDown"><kbd>↓</kbd>緩める</button>
+    </nav>
+    <div id="alert" hidden></div>
+    <div id="status"><span></span><i></i></div>
+  </section>
+  <section id="result" hidden>
+    <div class="log">
+      <div class="eyebrow">航 海 日 誌　 /　 <span id="logType"></span></div>
+      <h2></h2>
+      <p id="epilogue"></p>
+      <div class="chart">
+        <svg viewBox="0 0 380 90" aria-label="出港地からの航跡と灯台">
+          <circle id="goal" fill="#ffd78622" stroke="#ffd786" stroke-dasharray="3 4"/>
+          <polyline id="route" pathLength="1" fill="none" stroke="#98e4de" stroke-width="2"/>
+          <circle id="port" r="4" fill="#fff"/>
+          <path id="tower" fill="#ffd786" d="M0 -10 2 -2 9 0 2 2 0 10 -2 2 -9 0 -2 -2Z"/>
+          <circle id="end" r="5" fill="#ffd786" stroke="#102338" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="pair">航海時間 <b id="time"></b></div>
+      <div class="pair"><span id="progress"></span><b id="points"></b></div>
+      <div class="pair">到着ボーナス <b id="bonus"></b></div>
+      <div class="pair">タイムボーナス <b id="fast"></b></div>
+      <div class="pair total"><span id="record"></span><strong id="score"></strong></div>
+      <button class="primary" id="retry">再挑戦 <kbd>Enter</kbd></button>
+      <button class="link home">タイトルへ</button>
+    </div>
+  </section>
+  <section id="guide" hidden>
+    <article>
+      <div class="eyebrow" id="guideTitle"></div>
+      <h2>操船の手引き</h2>
+      <p>金の矢印を真上に向けて、東の灯台を目指そう。<br>キーか画面ボタンを<strong>長押し</strong>。船乗りが持ち場に着くと操作が始まる。</p>
+      <div class="lesson"><kbd>←</kbd><kbd>→</kbd><b>舵を切る</b>船尾で左・右に旋回。離すと直進。</div>
+      <div class="lesson"><kbd>↑</kbd><kbd>↓</kbd><b>シート</b>帆の開きを調整。まずは ↑ で 30° 前後へ。</div>
+      <div class="lesson"><kbd>W</kbd><kbd>S</kbd><b>帆の面積</b>弱風で広げ、突風の前に少したたむ。</div>
+      <p>横波の直前は移動を避け、足を滑らせたら手を離す。<br>灯台に近づくと 1 m ごとに 5 点。早く着くほど高得点。</p>
+      <button class="primary" id="resume"></button>
+      <button class="link home">タイトルへ</button>
+    </article>
+  </section>
+  <details id="debug">
+    <summary>デバッグ · F2</summary>
+    <output id="renderer"></output>
+    <button data-scene="capsize">転覆を再生</button>
+    <button data-scene="overboard">落水を再生</button>
+    <button data-scene="arrival">入江への到着を再生</button>
+    <button data-scene="storm">最初の横波の3秒前</button>
+    <button data-scene="start">出航時に戻す</button>
+  </details>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
